@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poor Charlie's Almanack — Cognitive Bias & Incentive Thinking</title>
+  <meta name="description" content="Interactive webapp สรุปแนวคิด Poor Charlie's Almanack: Cognitive Bias, Psychological Tendencies, Mental Models และแรงจูงใจคุมพฤติกรรม" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            thai: ['Sarabun', 'system-ui', 'sans-serif'],
+            display: ['Inter', 'Sarabun', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            ink: '#0B1220',
+            cream: '#FFF7ED',
+            amberSoft: '#FDBA74',
+            blueDeep: '#0F2A55',
+            orangeHot: '#F97316'
+          },
+          boxShadow: {
+            soft: '0 20px 60px rgba(15, 23, 42, 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Sarabun', system-ui, sans-serif; }
+    .glass { backdrop-filter: blur(18px); background: rgba(255,255,255,.76); }
+    .dark .glass { background: rgba(15,23,42,.74); }
+    .bg-grid {
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(15,42,85,.15) 1px, transparent 0);
+      background-size: 26px 26px;
+    }
+    .tab-active { background: #0F2A55; color: white; }
+    .dark .tab-active { background: #FDBA74; color: #111827; }
+    .fade-in { animation: fade .35s ease both; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform:none;} }
+    .card-hover { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 22px 60px rgba(15, 23, 42, 0.16); }
+    details summary::-webkit-details-marker { display:none; }
+  </style>
+</head>
+
+<body class="bg-cream text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  <!-- Top Nav -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/70 dark:border-slate-800/80 glass">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-blueDeep text-white shadow-soft">🧠</div>
+        <div>
+          <div class="text-sm font-extrabold leading-tight md:text-base">Poor Charlie Thinking Lab</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Bias • Incentive • Mental Models</div>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-1 text-sm font-semibold md:flex">
+        <a class="rounded-xl px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800" href="#models">Mental Models</a>
+        <a class="rounded-xl px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800" href="#bias">Bias</a>
+        <a class="rounded-xl px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800" href="#incentive">Incentive</a>
+        <a class="rounded-xl px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800" href="#simulation">Simulation</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-bold shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800">🌙</button>
+        <button id="menuBtn" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-bold md:hidden dark:border-slate-700 dark:bg-slate-900">☰</button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="mx-auto hidden max-w-7xl px-4 pb-3 md:hidden">
+      <div class="grid gap-2 rounded-2xl border border-slate-200 bg-white p-3 text-sm font-semibold dark:border-slate-800 dark:bg-slate-900">
+        <a href="#models">Mental Models</a>
+        <a href="#bias">Cognitive Bias</a>
+        <a href="#incentive">แรงจูงใจคุมพฤติกรรม</a>
+        <a href="#simulation">Simulation Game</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="relative overflow-hidden bg-grid">
+      <div class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-orange-300/50 blur-3xl"></div>
+      <div class="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-blue-300/40 blur-3xl"></div>
+
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:grid-cols-[1.1fr_.9fr] md:py-24">
+        <div class="relative z-10">
+          <div class="mb-4 inline-flex rounded-full border border-orange-200 bg-white/80 px-4 py-2 text-sm font-bold text-orange-700 shadow-sm dark:border-orange-800 dark:bg-slate-900 dark:text-orange-300">
+            ถอดรหัสแนวคิดจาก Poor Charlie's Almanack
+          </div>
+          <h1 class="text-4xl font-black tracking-tight text-blueDeep dark:text-orange-200 md:text-6xl">
+            คิดให้ชัด <span class="text-orangeHot">ก่อนตัดสินใจ</span>
+          </h1>
+          <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-700 dark:text-slate-300">
+            สรุปแนวคิดสำคัญของ Charlie Munger: การใช้หลาย Mental Models, การคิดกลับด้าน,
+            Cognitive Bias / Psychological Tendencies และหลักใหญ่ที่ว่า
+            <strong>“แรงจูงใจ = คุมพฤติกรรม”</strong>
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#bias" class="rounded-2xl bg-blueDeep px-5 py-3 font-bold text-white shadow-soft hover:opacity-95 dark:bg-orange-300 dark:text-slate-950">เริ่มเรียน Bias</a>
+            <a href="#incentive" class="rounded-2xl border border-slate-300 bg-white px-5 py-3 font-bold text-slate-800 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">ดูแรงจูงใจ</a>
+          </div>
+        </div>
+
+        <div class="relative z-10">
+          <div class="rounded-[2rem] border border-slate-200 bg-white p-3 shadow-soft dark:border-slate-800 dark:bg-slate-900">
+            <img src="assets/cognitive-bias-tendencies.png" alt="Cognitive Bias Psychological Tendencies infographic" class="w-full rounded-[1.5rem]" onerror="this.src='assets/cognitive-bias-original.png'">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Decode -->
+    <section id="models" class="mx-auto max-w-7xl px-4 py-16">
+      <div class="mb-8 max-w-3xl">
+        <p class="text-sm font-extrabold uppercase tracking-widest text-orangeHot">Core Decode</p>
+        <h2 class="mt-2 text-3xl font-black text-blueDeep dark:text-orange-200 md:text-4xl">หนังสือเล่มนี้ไม่ใช่แค่หนังสือลงทุน แต่คือระบบปฏิบัติการทางความคิด</h2>
+        <p class="mt-4 leading-8 text-slate-700 dark:text-slate-300">
+          แก่นของ Munger คือ “อย่าพยายามฉลาดอย่างเดียว แต่ต้องเลี่ยงความโง่อย่างสม่ำเสมอ”
+          โดยใช้หลายศาสตร์ช่วยตรวจจับมุมบอดของตัวเอง
+        </p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <article class="card-hover rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div class="mb-4 text-4xl">🧩</div>
+          <h3 class="text-xl font-extrabold">Multiple Mental Models</h3>
+          <p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">ใช้หลายศาสตร์ร่วมกัน เช่น จิตวิทยา เศรษฐศาสตร์ คณิตศาสตร์ วิศวกรรม และชีววิทยา</p>
+        </article>
+        <article class="card-hover rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div class="mb-4 text-4xl">🔄</div>
+          <h3 class="text-xl font-extrabold">Inversion</h3>
+          <p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">ไม่ถามแค่ว่าทำอย่างไรให้สำเร็จ แต่ถามว่า “อะไรจะทำให้พัง?” แล้วหลีกเลี่ยง</p>
+        </article>
+        <article class="card-hover rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div class="mb-4 text-4xl">🎯</div>
+          <h3 class="text-xl font-extrabold">Incentives</h3>
+          <p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">คนมักปรับพฤติกรรมตามสิ่งที่ระบบให้รางวัลหรือลงโทษ แม้ไม่รู้ตัว</p>
+        </article>
+        <article class="card-hover rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div class="mb-4 text-4xl">🛡️</div>
+          <h3 class="text-xl font-extrabold">Avoid Stupidity</h3>
+          <p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">ข้อได้เปรียบระยะยาวมาจากการไม่ทำผิดซ้ำ ๆ มากกว่าการพยายามฉลาดตลอดเวลา</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bias Explorer -->
+    <section id="bias" class="bg-white py-16 dark:bg-slate-900/50">
+      <div class="mx-auto max-w-7xl px-4">
+        <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-3xl">
+            <p class="text-sm font-extrabold uppercase tracking-widest text-orangeHot">Bias Explorer</p>
+            <h2 class="mt-2 text-3xl font-black text-blueDeep dark:text-orange-200 md:text-4xl">Cognitive Bias / Psychological Tendencies</h2>
+            <p class="mt-4 leading-8 text-slate-700 dark:text-slate-300">
+              Charlie Munger เรียกสิ่งเหล่านี้ว่า “Psychological Tendencies” หรือแนวโน้มทางจิตวิทยาที่ทำให้มนุษย์ตัดสินใจผิด
+            </p>
+          </div>
+          <div class="w-full md:max-w-sm">
+            <label class="text-sm font-bold text-slate-600 dark:text-slate-300">ค้นหา Bias</label>
+            <input id="biasSearch" type="search" placeholder="เช่น incentive, authority, social proof..." class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none ring-orange-200 focus:ring-4 dark:border-slate-700 dark:bg-slate-950">
+          </div>
+        </div>
+
+        <div class="mb-6 flex flex-wrap gap-2" id="categoryBtns">
+          <button data-filter="all" class="filter-btn tab-active rounded-full px-4 py-2 text-sm font-bold">ทั้งหมด</button>
+          <button data-filter="emotion" class="filter-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold dark:border-slate-700 dark:bg-slate-950">อารมณ์</button>
+          <button data-filter="social" class="filter-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold dark:border-slate-700 dark:bg-slate-950">สังคม</button>
+          <button data-filter="decision" class="filter-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold dark:border-slate-700 dark:bg-slate-950">การตัดสินใจ</button>
+          <button data-filter="system" class="filter-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold dark:border-slate-700 dark:bg-slate-950">ระบบ/องค์กร</button>
+        </div>
+
+        <div id="biasGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- Incentive Section -->
+    <section id="incentive" class="bg-slate-950 py-16 text-white">
+      <div class="mx-auto max-w-7xl px-4">
+        <div class="grid gap-10 lg:grid-cols-[.95fr_1.05fr] lg:items-center">
+          <div>
+            <p class="text-sm font-extrabold uppercase tracking-widest text-orange-300">Incentive Thinking</p>
+            <h2 class="mt-2 text-3xl font-black md:text-5xl">แรงจูงใจ = คุมพฤติกรรม</h2>
+            <p class="mt-5 leading-8 text-slate-300">
+              อย่าดูแค่ว่าองค์กร “พูดว่าให้คุณค่าอะไร” ให้ดูว่าองค์กร “ให้รางวัลอะไร” และ “ลงโทษอะไร”
+              เพราะพฤติกรรมจริงจะค่อย ๆ ไหลไปตามแรงจูงใจนั้น
+            </p>
+
+            <div class="mt-8 rounded-3xl border border-white/10 bg-white/5 p-5">
+              <div class="text-lg font-extrabold text-orange-300">สูตรคิด</div>
+              <div class="mt-3 rounded-2xl bg-slate-900 p-4 font-mono text-sm text-slate-200">
+                พฤติกรรม = รางวัล + บทลงโทษ + KPI + ความกลัว + สภาพแวดล้อม
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-[2rem] border border-white/10 bg-white/5 p-3 shadow-soft">
+            <img src="assets/incentive-behavior.png" alt="แรงจูงใจคุมพฤติกรรม" class="w-full rounded-[1.5rem]">
+          </div>
+        </div>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <div class="text-3xl">📊</div>
+            <h3 class="mt-4 font-extrabold">วัดแต่ปริมาณงาน</h3>
+            <p class="mt-2 text-sm leading-7 text-slate-300">คนจะเร่งงานมากขึ้น แต่อาจลดคุณภาพหรือข้ามขั้นตอนสำคัญ</p>
+          </div>
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <div class="text-3xl">🛡️</div>
+            <h3 class="mt-4 font-extrabold">ให้รางวัลความปลอดภัย</h3>
+            <p class="mt-2 text-sm leading-7 text-slate-300">ทีมจะใส่ใจ checklist, double check และการทบทวนความเสี่ยงมากขึ้น</p>
+          </div>
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <div class="text-3xl">🚫</div>
+            <h3 class="mt-4 font-extrabold">รายงานแล้วถูกตำหนิ</h3>
+            <p class="mt-2 text-sm leading-7 text-slate-300">incident ในกระดาษจะลดลง แต่ความเสี่ยงจริงอาจไม่ได้ลด</p>
+          </div>
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <div class="text-3xl">🌱</div>
+            <h3 class="mt-4 font-extrabold">ให้คุณค่าการเรียนรู้</h3>
+            <p class="mt-2 text-sm leading-7 text-slate-300">คนจะกล้าเปิดเผย near miss และช่วยกันปรับปรุงระบบ</p>
+          </div>
+        </div>
+
+        <div class="mt-12 rounded-[2rem] bg-white p-6 text-slate-900 md:p-8">
+          <h3 class="text-2xl font-black text-blueDeep">Incentive Designer</h3>
+          <p class="mt-2 text-slate-600">เลือกสิ่งที่ระบบวัด แล้วดูพฤติกรรมที่มีแนวโน้มเกิดขึ้น</p>
+
+          <div class="mt-6 grid gap-6 lg:grid-cols-2">
+            <div class="space-y-3">
+              <button class="incentive-option w-full rounded-2xl border border-slate-200 p-4 text-left font-bold hover:bg-orange-50" data-result="ถ้าวัดเฉพาะจำนวนงาน คนจะทำงานเร็วและมากขึ้น แต่อาจเกิด shortcut เช่น ข้ามการตรวจซ้ำ ลดการสื่อสาร หรือเก็บข้อมูลไม่ครบ">
+                📈 วัดจำนวนงาน / จำนวนเคส
+              </button>
+              <button class="incentive-option w-full rounded-2xl border border-slate-200 p-4 text-left font-bold hover:bg-orange-50" data-result="ถ้าวัดความปลอดภัยควบคู่กับคุณภาพ ทีมจะให้ความสำคัญกับ checklist, การทวนซ้ำ, การสื่อสาร SBAR และการรายงาน near miss">
+                🛡️ วัดความปลอดภัย + คุณภาพ
+              </button>
+              <button class="incentive-option w-full rounded-2xl border border-slate-200 p-4 text-left font-bold hover:bg-orange-50" data-result="ถ้าคนรายงานปัญหาแล้วถูกตำหนิ แรงจูงใจจริงคือการปกปิด ระบบจะเห็นตัวเลขสวยแต่ไม่ได้เรียนรู้ความเสี่ยงจริง">
+                ❌ ตำหนิคนที่รายงานปัญหา
+              </button>
+              <button class="incentive-option w-full rounded-2xl border border-slate-200 p-4 text-left font-bold hover:bg-orange-50" data-result="ถ้าให้เครดิตกับการแก้ root cause คนจะเริ่มมองปัญหาเชิงระบบมากกว่าหาคนผิด และเกิด culture of learning">
+                🌱 ให้เครดิตกับการแก้ Root Cause
+              </button>
+            </div>
+            <div class="rounded-3xl bg-orange-50 p-6">
+              <div class="text-sm font-extrabold uppercase tracking-widest text-orange-700">Predicted Behavior</div>
+              <p id="incentiveResult" class="mt-4 text-xl font-bold leading-9 text-slate-800">
+                เลือกตัวเลือกด้านซ้ายเพื่อดูว่าแรงจูงใจนั้นจะดึงพฤติกรรมไปทางไหน
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulation Game -->
+    <section id="simulation" class="mx-auto max-w-7xl px-4 py-16">
+      <div class="mb-8 max-w-3xl">
+        <p class="text-sm font-extrabold uppercase tracking-widest text-orangeHot">Simulation Game</p>
+        <h2 class="mt-2 text-3xl font-black text-blueDeep dark:text-orange-200 md:text-4xl">เกมฝึกจับ Bias</h2>
+        <p class="mt-4 leading-8 text-slate-700 dark:text-slate-300">
+          อ่านสถานการณ์ แล้วเลือก Bias ที่น่าจะกำลังทำงานอยู่ เหมาะสำหรับใช้เป็นกิจกรรมอบรมทีม
+        </p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-[1fr_.8fr]">
+        <div class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex items-center justify-between">
+            <div class="rounded-full bg-orange-100 px-4 py-2 text-sm font-extrabold text-orange-700 dark:bg-orange-900/30 dark:text-orange-200">Scenario</div>
+            <div id="score" class="text-sm font-bold text-slate-500 dark:text-slate-400">คะแนน: 0</div>
+          </div>
+          <h3 id="scenarioTitle" class="mt-6 text-2xl font-black"></h3>
+          <p id="scenarioText" class="mt-4 text-lg leading-8 text-slate-700 dark:text-slate-300"></p>
+          <div id="answerBtns" class="mt-6 grid gap-3 sm:grid-cols-2"></div>
+          <div id="feedback" class="mt-6 hidden rounded-2xl p-4 font-bold"></div>
+          <button id="nextScenario" class="mt-5 hidden rounded-2xl bg-blueDeep px-5 py-3 font-bold text-white dark:bg-orange-300 dark:text-slate-950">ข้อต่อไป</button>
+        </div>
+
+        <div class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900">
+          <h3 class="text-2xl font-black">Debias Checklist</h3>
+          <div class="mt-5 space-y-3">
+            <label class="flex gap-3 rounded-2xl border border-slate-200 p-4 dark:border-slate-800"><input type="checkbox" class="mt-1"> ฉันกำลังอยากให้คำตอบนี้ “จริง” เกินไปหรือไม่?</label>
+            <label class="flex gap-3 rounded-2xl border border-slate-200 p-4 dark:border-slate-800"><input type="checkbox" class="mt-1"> มีแรงจูงใจใดกำลังบิดการตัดสินใจหรือไม่?</label>
+            <label class="flex gap-3 rounded-2xl border border-slate-200 p-4 dark:border-slate-800"><input type="checkbox" class="mt-1"> ถ้าคิดกลับด้าน อะไรจะทำให้เรื่องนี้พัง?</label>
+            <label class="flex gap-3 rounded-2xl border border-slate-200 p-4 dark:border-slate-800"><input type="checkbox" class="mt-1"> ฉันกำลังทำตามฝูงหรือเชื่อ authority มากเกินไปหรือไม่?</label>
+            <label class="flex gap-3 rounded-2xl border border-slate-200 p-4 dark:border-slate-800"><input type="checkbox" class="mt-1"> มีข้อมูลตรงข้ามที่ควรถามหาหรือไม่?</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hospital / Organization Application -->
+    <section class="bg-white py-16 dark:bg-slate-900/50">
+      <div class="mx-auto max-w-7xl px-4">
+        <div class="mb-8 max-w-3xl">
+          <p class="text-sm font-extrabold uppercase tracking-widest text-orangeHot">Applied Thinking</p>
+          <h2 class="mt-2 text-3xl font-black text-blueDeep dark:text-orange-200 md:text-4xl">นำไปใช้กับระบบงานจริง</h2>
+          <p class="mt-4 leading-8 text-slate-700 dark:text-slate-300">ตัวอย่างการแปลงแนวคิด Munger เป็นเครื่องมือบริหารทีมและความปลอดภัย</p>
+        </div>
+
+        <div class="grid gap-5 lg:grid-cols-3">
+          <details class="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm open:shadow-soft dark:border-slate-800 dark:bg-slate-950" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+              <span class="text-xl font-extrabold">Refer ที่ปลอดภัย</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800">เปิด</span>
+            </summary>
+            <div class="mt-4 leading-8 text-slate-600 dark:text-slate-400">
+              ถ้าวัดเฉพาะ “ส่งเร็ว” ทีมอาจรีบจนข้อมูลตกหล่น ควรวัด “เร็ว + SBAR ครบ + checklist ครบ + feedback จากปลายทาง”
+            </div>
+          </details>
+
+          <details class="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm open:shadow-soft dark:border-slate-800 dark:bg-slate-950">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+              <span class="text-xl font-extrabold">Incident Reporting</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800">เปิด</span>
+            </summary>
+            <div class="mt-4 leading-8 text-slate-600 dark:text-slate-400">
+              ถ้ารายงานแล้วถูกตำหนิ คนจะไม่รายงาน ระบบที่ดีต้องให้รางวัลการรายงาน near miss และใช้ RCA เพื่อเรียนรู้จากระบบ
+            </div>
+          </details>
+
+          <details class="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm open:shadow-soft dark:border-slate-800 dark:bg-slate-950">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+              <span class="text-xl font-extrabold">Medication Safety</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800">เปิด</span>
+            </summary>
+            <div class="mt-4 leading-8 text-slate-600 dark:text-slate-400">
+              ถ้าเน้นเร็วอย่างเดียว อาจเกิด shortcut ควรออกแบบให้ 3 Checks, 7 Rights, double check และ med reconciliation ง่ายขึ้น
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-slate-950">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
+      <div>© Poor Charlie Thinking Lab — HTML + Tailwind CSS Interactive Page</div>
+      <div>Designed for learning, workshop and decision-making practice</div>
+    </div>
+  </footer>
+
+  <script>
+    const biases = [
+      {n:1, title:'Reward & Punishment Superresponse', th:'แรงจูงใจและบทลงโทษ', cat:'system', desc:'มนุษย์ปรับพฤติกรรมตามรางวัลและโทษที่ระบบกำหนด'},
+      {n:2, title:'Liking / Loving', th:'ลำเอียงเพราะชอบ', cat:'emotion', desc:'เมื่อชอบใคร เรามักมองข้ามข้อเสียและเชื่อเขาง่ายขึ้น'},
+      {n:3, title:'Disliking / Hating', th:'ลำเอียงเพราะเกลียด', cat:'emotion', desc:'เมื่อไม่ชอบใคร เรามักตีความทุกอย่างในแง่ลบ'},
+      {n:4, title:'Doubt-Avoidance', th:'เลี่ยงความสงสัย', cat:'decision', desc:'เมื่อไม่แน่ใจ เราอยากรีบสรุปเพื่อหนีความอึดอัด'},
+      {n:5, title:'Inconsistency-Avoidance', th:'ไม่อยากเปลี่ยนความคิด', cat:'decision', desc:'หลังตัดสินใจแล้ว เรามักปกป้องความคิดเดิมแม้มีข้อมูลใหม่'},
+      {n:6, title:'Curiosity', th:'ความอยากรู้', cat:'decision', desc:'ความอยากรู้คือพลังสำคัญในการสร้าง mental models ที่ดี'},
+      {n:7, title:'Kantian Fairness', th:'ความยุติธรรม', cat:'social', desc:'มนุษย์ตอบสนองแรงมากเมื่อรู้สึกว่าไม่ยุติธรรม'},
+      {n:8, title:'Envy / Jealousy', th:'อิจฉา', cat:'emotion', desc:'การเปรียบเทียบทำให้ตัดสินใจเพราะ ego มากกว่าความจริง'},
+      {n:9, title:'Reciprocation', th:'ตอบแทน', cat:'social', desc:'เมื่อได้รับบางอย่าง เรามักรู้สึกอยากตอบแทน'},
+      {n:10, title:'Mere Association', th:'เหมารวมจากการเชื่อมโยง', cat:'social', desc:'สิ่งที่อยู่ใกล้ของดีหรือคนดัง มักถูกมองว่าดีตามไปด้วย'},
+      {n:11, title:'Psychological Denial', th:'ปฏิเสธความจริงที่เจ็บปวด', cat:'emotion', desc:'เรามักหลบเลี่ยงข้อมูลที่ทำให้เจ็บหรือกระทบตัวตน'},
+      {n:12, title:'Excessive Self-Regard', th:'มั่นใจตัวเองเกินจริง', cat:'decision', desc:'คนส่วนใหญ่มักประเมินตัวเองสูงกว่าความเป็นจริง'},
+      {n:13, title:'Overoptimism', th:'มองโลกสวยเกินจริง', cat:'emotion', desc:'เชื่อว่าผลลัพธ์จะดีเกินจริงและประเมินความเสี่ยงต่ำ'},
+      {n:14, title:'Deprival Superreaction', th:'กลัวเสียมากกว่าอยากได้', cat:'emotion', desc:'ความสูญเสียกระตุ้นอารมณ์แรงกว่ากำไรขนาดเท่ากัน'},
+      {n:15, title:'Social Proof', th:'ทำตามฝูง', cat:'social', desc:'เมื่อไม่แน่ใจ เราจะดูว่าคนส่วนใหญ่ทำอะไร'},
+      {n:16, title:'Contrast Misreaction', th:'ตัดสินจากการเปรียบเทียบ', cat:'decision', desc:'เรามักประเมินสิ่งหนึ่งจากสิ่งที่วางข้างกัน'},
+      {n:17, title:'Stress Influence', th:'ความเครียดบิดการคิด', cat:'emotion', desc:'ความเครียดสูงทำให้คิดแคบและตัดสินใจเร็วเกินไป'},
+      {n:18, title:'Availability Misweighing', th:'ให้น้ำหนักสิ่งที่นึกออกง่าย', cat:'decision', desc:'สิ่งที่จำได้ง่ายหรือเพิ่งเห็น จะดูสำคัญเกินจริง'},
+      {n:19, title:'Use-It-or-Lose-It', th:'ไม่ใช้ก็เสื่อม', cat:'decision', desc:'ทักษะและความรู้ต้องถูกใช้งาน ไม่เช่นนั้นจะเสื่อมลง'},
+      {n:20, title:'Drug Misinfluence', th:'สารเสพติดบิดการตัดสินใจ', cat:'emotion', desc:'สารเสพติดและสิ่งกระตุ้นทำให้ judgment เสีย'},
+      {n:21, title:'Senescence Misinfluence', th:'อายุส่งผลต่อการคิด', cat:'decision', desc:'อายุและความเสื่อมอาจทำให้ความยืดหยุ่นทางความคิดลดลง'},
+      {n:22, title:'Authority Misinfluence', th:'เชื่ออำนาจมากเกินไป', cat:'social', desc:'ตำแหน่ง เครื่องแบบ หรือสถานะ ทำให้เราหยุดตั้งคำถาม'},
+      {n:23, title:'Twaddle', th:'พูดมากแต่ไร้สาระ', cat:'social', desc:'คำพูดดูฉลาดแต่ไม่มีแก่นสารอาจหลอกให้เราคิดว่ามีคุณค่า'},
+      {n:24, title:'Reason-Respecting', th:'ชอบเหตุผลที่ฟังดูดี', cat:'decision', desc:'เมื่อมีเหตุผลประกอบ คนจะยอมรับง่ายขึ้น แม้เหตุผลอาจไม่แน่น'},
+      {n:25, title:'Lollapalooza', th:'หลายอคติรวมกัน', cat:'system', desc:'เมื่อหลาย bias ทำงานพร้อมกัน ผลลัพธ์จะรุนแรงกว่าปกติมาก'}
+    ];
+
+    const biasGrid = document.getElementById('biasGrid');
+    const biasSearch = document.getElementById('biasSearch');
+    let currentFilter = 'all';
+
+    function renderBiases() {
+      const q = (biasSearch.value || '').toLowerCase();
+      const items = biases.filter(b => {
+        const matchFilter = currentFilter === 'all' || b.cat === currentFilter;
+        const matchText = [b.title, b.th, b.desc].join(' ').toLowerCase().includes(q);
+        return matchFilter && matchText;
+      });
+
+      biasGrid.innerHTML = items.map(b => `
+        <article class="bias-card fade-in card-hover rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950">
+          <div class="flex items-start gap-4">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blueDeep text-lg font-black text-white dark:bg-orange-300 dark:text-slate-950">${b.n}</div>
+            <div>
+              <h3 class="font-extrabold leading-tight">${b.title}</h3>
+              <p class="mt-1 text-sm font-bold text-orange-700 dark:text-orange-300">${b.th}</p>
+              <p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">${b.desc}</p>
+              <div class="mt-4 inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-slate-500 dark:bg-slate-800 dark:text-slate-400">${b.cat}</div>
+            </div>
+          </div>
+        </article>
+      `).join('') || `<div class="col-span-full rounded-3xl border border-dashed border-slate-300 p-8 text-center text-slate-500 dark:border-slate-700">ไม่พบ Bias ที่ค้นหา</div>`;
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('tab-active'));
+        btn.classList.add('tab-active');
+        renderBiases();
+      });
+    });
+    biasSearch.addEventListener('input', renderBiases);
+    renderBiases();
+
+    // Theme
+    const themeToggle = document.getElementById('themeToggle');
+    function applyTheme() {
+      const isDark = localStorage.getItem('theme') === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+    }
+    themeToggle.addEventListener('click', () => {
+      localStorage.setItem('theme', localStorage.getItem('theme') === 'dark' ? 'light' : 'dark');
+      applyTheme();
+    });
+    applyTheme();
+
+    // Mobile
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Incentive designer
+    document.querySelectorAll('.incentive-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('incentiveResult').textContent = btn.dataset.result;
+        document.querySelectorAll('.incentive-option').forEach(b => b.classList.remove('bg-orange-100', 'border-orange-300'));
+        btn.classList.add('bg-orange-100', 'border-orange-300');
+      });
+    });
+
+    // Simulation
+    const scenarios = [
+      {
+        title: 'เคสที่ 1: ตัวเลข incident ลดลงผิดปกติ',
+        text: 'หลังจากหัวหน้าตำหนิคนที่รายงานความเสี่ยง ตัวเลข incident ลดลงอย่างรวดเร็ว ผู้บริหารจึงคิดว่าระบบปลอดภัยขึ้น',
+        answer: 'Reward & Punishment Superresponse',
+        options: ['Social Proof', 'Reward & Punishment Superresponse', 'Curiosity', 'Contrast Misreaction'],
+        explain: 'ระบบกำลังให้ “บทลงโทษ” กับการรายงาน คนจึงปรับพฤติกรรมเป็นไม่รายงาน'
+      },
+      {
+        title: 'เคสที่ 2: ทุกคนลงทุนตามกระแส',
+        text: 'คนในกลุ่มไลน์เริ่มซื้อสินทรัพย์หนึ่งเพราะเห็นทุกคนกำไร ไม่มีใครอ่านข้อมูลจริง แต่กลัวตกขบวน',
+        answer: 'Social Proof',
+        options: ['Social Proof', 'Use-It-or-Lose-It', 'Kantian Fairness', 'Twaddle'],
+        explain: 'เมื่อไม่แน่ใจ มนุษย์มักทำตามฝูง โดยเฉพาะในสถานการณ์ที่มี FOMO'
+      },
+      {
+        title: 'เคสที่ 3: หมอรุ่นน้องไม่กล้าทัก',
+        text: 'ทีมเห็นคำสั่งที่น่าจะผิด แต่ไม่มีใครกล้าทัก เพราะคนสั่งเป็นผู้เชี่ยวชาญระดับสูง',
+        answer: 'Authority Misinfluence',
+        options: ['Authority Misinfluence', 'Overoptimism', 'Reciprocation', 'Envy / Jealousy'],
+        explain: 'สถานะและอำนาจทำให้คนหยุดตั้งคำถาม แม้เห็นสัญญาณเสี่ยง'
+      },
+      {
+        title: 'เคสที่ 4: ยืนยันแผนเดิมทั้งที่ข้อมูลใหม่ไม่สนับสนุน',
+        text: 'ทีมลงทุนเวลาไปมากกับโครงการหนึ่ง เมื่อข้อมูลใหม่บอกว่าไม่คุ้ม ทุกคนยังอยากเดินหน้าต่อเพราะไม่อยากยอมรับว่าคิดผิด',
+        answer: 'Inconsistency-Avoidance',
+        options: ['Curiosity', 'Inconsistency-Avoidance', 'Drug Misinfluence', 'Mere Association'],
+        explain: 'มนุษย์ไม่ชอบเปลี่ยนความคิดหลังประกาศจุดยืนแล้ว จึงปกป้องแผนเดิม'
+      }
+    ];
+
+    let scenarioIndex = 0;
+    let score = 0;
+
+    function renderScenario() {
+      const s = scenarios[scenarioIndex];
+      document.getElementById('scenarioTitle').textContent = s.title;
+      document.getElementById('scenarioText').textContent = s.text;
+      document.getElementById('feedback').classList.add('hidden');
+      document.getElementById('nextScenario').classList.add('hidden');
+      document.getElementById('answerBtns').innerHTML = s.options.map(opt => `
+        <button class="answer-btn rounded-2xl border border-slate-200 bg-white p-4 text-left font-bold hover:bg-orange-50 dark:border-slate-700 dark:bg-slate-950 dark:hover:bg-slate-800" data-answer="${opt}">${opt}</button>
+      `).join('');
+
+      document.querySelectorAll('.answer-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const correct = btn.dataset.answer === s.answer;
+          const fb = document.getElementById('feedback');
+          fb.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+          if (correct) {
+            score++;
+            fb.classList.add('bg-green-100', 'text-green-800');
+            fb.textContent = 'ถูกต้อง — ' + s.explain;
+          } else {
+            fb.classList.add('bg-red-100', 'text-red-800');
+            fb.textContent = 'ยังไม่ใช่ คำตอบคือ ' + s.answer + ' — ' + s.explain;
+          }
+          document.getElementById('score').textContent = 'คะแนน: ' + score;
+          document.getElementById('nextScenario').classList.remove('hidden');
+          document.querySelectorAll('.answer-btn').forEach(b => b.disabled = true);
+        });
+      });
+    }
+
+    document.getElementById('nextScenario').addEventListener('click', () => {
+      scenarioIndex = (scenarioIndex + 1) % scenarios.length;
+      renderScenario();
+    });
+    renderScenario();
+  </script>
+</body>
+</html>
